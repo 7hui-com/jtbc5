@@ -89,11 +89,14 @@ export default class index {
         let self = e.currentTarget;
         if (!this.classList.contains('locked'))
         {
-          formEl.submit();
-          this.classList.add('locked');
-          clearTimeout(that.#timeoutHandler);
-          this.parentElement.parentElement.classList.remove('on');
-          self.querySelector('div.msg').innerText = this.getAttribute('loading');
+          if (!formEl.isLocked())
+          {
+            formEl.submit();
+            this.classList.add('locked');
+            clearTimeout(that.#timeoutHandler);
+            this.parentElement.parentElement.classList.remove('on');
+            self.querySelector('div.msg').innerText = this.getAttribute('loading');
+          };
         };
       });
     };

@@ -6,7 +6,7 @@ namespace Jtbc\Encryption;
 
 class RSA
 {
-  public static function publicEncrypt(string $argData, string $argPublicKey)
+  public static function publicEncrypt(string $argData, string $argPublicKey, int $argPadding = OPENSSL_PKCS1_PADDING)
   {
     $result = null;
     $data = $argData;
@@ -15,7 +15,7 @@ class RSA
     {
       $encryptData = '';
       $publicKeyContent = openssl_pkey_get_public(file_get_contents($publicKey));
-      if (openssl_public_encrypt($data, $encryptData, $publicKeyContent) === true)
+      if (openssl_public_encrypt($data, $encryptData, $publicKeyContent, $argPadding) === true)
       {
         $result = base64_encode($encryptData);
       }
@@ -27,7 +27,7 @@ class RSA
     return $result;
   }
 
-  public static function privateDecrypt(string $argData, string $argPrivateKey)
+  public static function privateDecrypt(string $argData, string $argPrivateKey, int $argPadding = OPENSSL_PKCS1_PADDING)
   {
     $result = null;
     $data = $argData;
@@ -36,7 +36,7 @@ class RSA
     {
       $decryptData = '';
       $privateKeyContent = openssl_pkey_get_private(file_get_contents($privateKey));
-      if (openssl_private_decrypt(base64_decode($data), $decryptData, $privateKeyContent) === true)
+      if (openssl_private_decrypt(base64_decode($data), $decryptData, $privateKeyContent, $argPadding) === true)
       {
         $result = $decryptData;
       }

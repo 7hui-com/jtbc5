@@ -379,8 +379,8 @@ CREATE TABLE `universal_link`  (
 -- ----------------------------
 -- Records of universal_link
 -- ----------------------------
-INSERT INTO `universal_link` VALUES (1, '七牛云', 1, 'https://www.jtbc.cn/host/?name=qiniu', '_blank', '2021-12-31 0:00:00', 0, 1, 0);
-INSERT INTO `universal_link` VALUES (2, '华为云', 1, 'https://www.jtbc.cn/host/?name=huawei', '_blank', '2021-12-31 0:00:00', 0, 1, 0);
+INSERT INTO `universal_link` VALUES (1, '优刻得', 1, 'https://www.jtbc.cn/host/?name=ucloud', '_blank', '2021-12-31 0:00:00', 0, 1, 0);
+INSERT INTO `universal_link` VALUES (2, '七牛云', 1, 'https://www.jtbc.cn/host/?name=qiniu', '_blank', '2021-12-31 0:00:00', 0, 1, 0);
 INSERT INTO `universal_link` VALUES (3, '腾讯云', 1, 'https://www.jtbc.cn/host/?name=tencent', '_blank', '2021-12-31 0:00:00', 0, 1, 0);
 INSERT INTO `universal_link` VALUES (4, '阿里云', 1, 'https://www.jtbc.cn/host/?name=aliyun', '_blank', '2021-12-31 0:00:00', 0, 1, 0);
 

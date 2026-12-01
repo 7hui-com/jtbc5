@@ -425,9 +425,9 @@ export default class jtbcFieldTransfer extends HTMLElement {
   };
 
   connectedCallback() {
-    this.render();
     this.ready = true;
     this.#initEvents();
+    this.render();
     this.dispatchEvent(new CustomEvent('connected', {bubbles: true}));
   };
 
